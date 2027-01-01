@@ -499,13 +499,23 @@
           if (!githubRepoSettings[id]) {
             githubRepoSettings[id] = { visible: true, iconUrl: '' };
           }
+          // Resolve icon URL: user override > matching default app flaticon URL > owner avatar
+          let iconUrl = (githubRepoSettings[id] && githubRepoSettings[id].iconUrl) || '';
+          if (!iconUrl) {
+            const match = DEFAULT_APPS.find(a => a.name.toLowerCase() === repo.name.toLowerCase());
+            if (match && match.iconUrl) {
+              iconUrl = match.iconUrl;
+            } else if (repo.owner && repo.owner.avatar_url) {
+              iconUrl = repo.owner.avatar_url;
+            }
+          }
           return {
             id: id,
             name: repo.name,
             slug: `https://${currentGithubUser}.github.io/${repo.name}/`,
             category: 'tools',
             icon: 'git-branch',
-            iconUrl: githubRepoSettings[id].iconUrl || (repo.owner && repo.owner.avatar_url) || '',
+            iconUrl: iconUrl,
             desc: repo.description || '',
             badge: (repo.stargazers_count || 0) + '★'
           };
