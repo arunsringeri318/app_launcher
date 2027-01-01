@@ -502,7 +502,7 @@
           return {
             id: id,
             name: repo.name,
-            slug: repo.html_url,
+            slug: `https://${currentGithubUser}.github.io/${repo.name}/`,
             category: 'tools',
             icon: 'git-branch',
             iconUrl: githubRepoSettings[id].iconUrl || (repo.owner && repo.owner.avatar_url) || '',
